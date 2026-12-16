@@ -209,7 +209,11 @@
     { id: "oceano", name: "Océano", note: "Azul · principal", colors: ["#0F3D91", "#6EC8FF", "#EEF3FB"] },
     { id: "bosque", name: "Bosque", note: "Verde y lima", colors: ["#00534C", "#C8E600", "#F5F3E9"] },
     { id: "azulsol", name: "Azul y Sol", note: "Azul con amarillo", colors: ["#1B3FA0", "#FFD23F", "#FFF8DD"] },
-    { id: "sol", name: "Sol", note: "Claro y amarillo", colors: ["#7A4600", "#FFD23F", "#FFFBEA"] }
+    { id: "sol", name: "Sol", note: "Claro y amarillo", colors: ["#7A4600", "#FFD23F", "#FFFBEA"] },
+    { id: "atardecer", name: "Atardecer", note: "Rosa y naranja", colors: ["#8A1856", "#FFB347", "#FFF1EC"] },
+    { id: "lavanda", name: "Lavanda", note: "Morado y lima", colors: ["#4B2AA0", "#C8F04A", "#F4F0FF"] },
+    { id: "menta", name: "Menta", note: "Verde agua y coral", colors: ["#064E55", "#FF9E88", "#EAF8F4"] },
+    { id: "noche", name: "Noche", note: "Modo oscuro", colors: ["#2749C1", "#6EC8FF", "#0C1322"] }
   ];
   function applyTheme(id) {
     const theme = THEMES.find(t => t.id === id) || THEMES[0];
@@ -224,6 +228,17 @@
     let saved = null;
     try { saved = localStorage.getItem("lsf-theme"); } catch (_) {}
     applyTheme(saved);
+    // Interruptor para quien prefiera menos animaciones.
+    const motion = document.createElement("button");
+    motion.type = "button"; motion.className = "theme-motion";
+    const paintMotion = () => { const off = document.documentElement.dataset.motion === "reduced"; motion.setAttribute("aria-pressed", String(off)); motion.innerHTML = `<span>Menos animaciones</span><span aria-hidden="true">${off ? "Sí" : "No"}</span>`; };
+    motion.addEventListener("click", () => {
+      const off = document.documentElement.dataset.motion !== "reduced";
+      if (off) document.documentElement.setAttribute("data-motion", "reduced"); else document.documentElement.removeAttribute("data-motion");
+      try { localStorage.setItem("lsf-motion", off ? "reduced" : "full"); } catch (_) {}
+      paintMotion();
+    });
+    panel.appendChild(motion); paintMotion();
     const setOpen = open => { panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); };
     toggle.addEventListener("click", () => setOpen(panel.hidden));
     box.addEventListener("click", event => {
@@ -373,7 +388,7 @@
     const meta = {
       classes: ["APRENDE PASO A PASO", "Ruta"],
       translator: ["ESCRIBE Y MIRA", "Traductor"],
-      signs: ["LISTA DE SEÑAS", "Señas"],
+      signs: ["LO QUE YA TENEMOS", "Diccionario"],
       profile: ["IDENTIDAD", "Mi Perfil"],
       fraternity: ["MATCHING", "Mi Equipo"],
       community: ["COMUNIDAD", "Comunidad"],

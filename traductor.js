@@ -123,17 +123,12 @@
       }).join("")}</div></li>`).join("");
 
     const missing = [...new Set(sentences.flatMap(s => s.tokens.filter(t => t.type === "missing").map(t => t.label.toLowerCase())))];
+    const added = missing.filter(w => S.requests.add(w));
     $("#trMissing").innerHTML = missing.length
-      ? `<div class="tr-missing"><span><strong>Sin seña todavía:</strong> ${missing.map(esc).join(", ")}</span><button type="button" class="button secondary" id="trSuggest">Sugerir a SAE</button></div>` : "";
-    const suggest = $("#trSuggest");
-    if (suggest) suggest.addEventListener("click", () => {
-      try {
-        const prev = JSON.parse(localStorage.getItem("lsf-suggestions") || "[]");
-        localStorage.setItem("lsf-suggestions", JSON.stringify([...new Set([...prev, ...missing])]));
-      } catch (_) {}
-      suggest.disabled = true; suggest.textContent = "✓ Sugerido";
-      window.LSF.toast("Palabras guardadas como sugerencia para SAE (prototipo).");
-    });
+      ? `<div class="tr-missing"><span><strong>Sin seña todavía:</strong> ${missing.map(esc).join(", ")}<br><small>✓ Ya están en la lista de palabras pendientes.</small></span><button type="button" class="button secondary" id="trSeeList">Ver lista</button></div>` : "";
+    const seeList = $("#trSeeList");
+    if (seeList) seeList.addEventListener("click", () => { window.LSF.switchTab("signs"); window.LSFSenas.showPending(); });
+    if (added.length) window.LSF.toast(added.length === 1 ? "Agregamos 1 palabra a la lista de pendientes." : `Agregamos ${added.length} palabras a la lista de pendientes.`);
 
     // Marca qué señas ya tienen video grabado por SAE.
     const all = [...new Set(steps.map(s => s.id))];

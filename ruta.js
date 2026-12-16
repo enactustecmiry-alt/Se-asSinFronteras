@@ -46,10 +46,11 @@
     const cur = currentId();
     const lessons = flat();
     const streak = liveStreak();
+    const entering = firstRender;
     routeEl.innerHTML = `
       <div class="route-top">
         <div><p class="eyebrow">TU RUTA</p><h2>Una seña a la vez.</h2></div>
-        <div class="route-stats"><span class="route-stat" title="Días seguidos practicando">🔥 <b>${streak}</b> ${streak === 1 ? "día" : "días"}</span><span class="route-stat" title="Puntos de experiencia">✦ <b>${st.xp}</b> XP</span></div>
+        <div class="route-stats"><span class="route-stat" title="Días seguidos practicando"><span class="flame">🔥</span> <b>${streak}</b> ${streak === 1 ? "día" : "días"}</span><span class="route-stat" title="Puntos de experiencia">✦ <b>${st.xp}</b> XP</span></div>
       </div>
       ${prepared.map((u, ui) => {
         const n = u.lessons.length, height = TOP + (n - 1) * STEP_Y + 90;
@@ -69,7 +70,7 @@
               const state = done ? "done" : isCur ? "current" : "locked";
               const icon = state === "locked" ? ICON.lock : state === "done" ? ICON.check : l.review ? ICON.trophy : ICON.star;
               const label = `${l.review ? "Repaso" : `Lección ${k + 1}`}: ${l.title}. ${state === "done" ? "Completada" : state === "current" ? "Disponible" : "Bloqueada"}`;
-              return `<div class="route-node-wrap" style="left:${pts[k].x}%;top:${pts[k].y}px">
+              return `<div class="route-node-wrap" style="left:${pts[k].x}%;top:${pts[k].y}px;--i:${ui === 0 ? k : 0}">
                 ${isCur ? '<span class="node-bubble">¡EMPIEZA!</span>' : ""}
                 <button type="button" class="route-node is-${state}${l.review ? " is-review" : ""}" data-lesson="${l.id}" aria-label="${esc(label)}">${icon}</button>
                 <span class="node-label">${esc(l.title)}</span></div>`;
@@ -77,6 +78,8 @@
           </div></section>`;
       }).join("")}
       <p class="route-foot">Los videos los graban y validan instructores de SAE. Mientras tanto verás un “video pendiente”.</p>`;
+    routeEl.classList.toggle("is-entering", entering);
+    if (entering) setTimeout(() => routeEl.classList.remove("is-entering"), 1600);
     routeEl.querySelectorAll("[data-lesson]").forEach(btn => btn.addEventListener("click", () => {
       const l = lessons.find(x => x.id === btn.dataset.lesson);
       if (btn.classList.contains("is-locked")) {
@@ -188,7 +191,7 @@
     const fallback = Object.keys(S.SIGNS).filter(id => S.SIGNS[id].kind === "sign" && id !== step.id && !pool.includes(id));
     const options = shuffle([step.id, ...shuffle(pool).concat(shuffle(fallback)).slice(0, 3)]);
     body.innerHTML = `<p class="eyebrow">¿QUÉ SEÑA ES?</p>${stageHtml()}
-      <div class="quiz-options" role="group" aria-label="Opciones">${options.map(id => `<button type="button" class="quiz-option" data-id="${id}">${esc(S.SIGNS[id].word)}</button>`).join("")}</div>
+      <div class="quiz-options" role="group" aria-label="Opciones">${options.map((id, i) => `<button type="button" class="quiz-option" style="--i:${i}" data-id="${id}">${esc(S.SIGNS[id].word)}</button>`).join("")}</div>
       <div class="lesson-feedback" id="lsFeedback" role="status" aria-live="polite" hidden></div>`;
     player = window.LSFPlayer($("#lsStage", body));
     player.show(sign, { loop: true });

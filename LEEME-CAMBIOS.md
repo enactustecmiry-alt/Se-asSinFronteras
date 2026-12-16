@@ -54,3 +54,9 @@ Los chats de práctica y las rachas de amistad ahora viven en Comunidad.
 - Nuevo apartado **Señas**: buscador, categorías, filtro Todas / Con video / Pendientes, contador de señas con video y detalle de cada una con su video.
 - Verbos conjugados (quiero, tienes, vamos…) apuntan a la misma seña del infinitivo, y "es/soy/está/y" y los artículos se omiten en el traductor. Son supuestos que SAE debe confirmar.
 - `LISTA-DE-SENAS.md` ahora está organizada por categoría.
+
+## v5 · Más modos, animaciones y diccionario con pendientes
+- **8 temas** (botón de paleta, esquina inferior derecha): Océano, Bosque, Azul y Sol, Sol, Atardecer, Lavanda, Menta y Noche (modo oscuro). Interruptor "Menos animaciones" en el mismo panel (también respeta la preferencia del sistema).
+- **Animaciones con medida**: botones, tarjetas, nodos y opciones "saltan" al tocarlos (fx.js); las lecciones, tarjetas y nodos entran con rebote; la llama de la racha parpadea; los botones y chips se inclinan al pasar el cursor.
+- **Diccionario** (antes "Señas"): dos vistas, "Señas disponibles" y "Aún no agregadas". La búsqueda entiende formas conjugadas ("quiero" → Querer).
+- **Lista de pendientes**: si alguien busca una palabra que no existe, o la escribe en el Traductor, se agrega sola (con cuántas veces se pidió). Se puede copiar, quitar o vaciar. En este prototipo se guarda en el navegador de cada persona (clave `lsf-requests`); para juntar las de todos los usuarios hará falta un servidor.

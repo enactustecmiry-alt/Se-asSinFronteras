@@ -236,15 +236,16 @@
   const SIGNS = {}, loose = new Map(), exact = new Map();
   let maxWords = 1;
   CATS.forEach(([cat, , items]) => items.forEach(([id, word, forms]) => {
-    SIGNS[id] = { id, word, kind: "sign", cat };
+    SIGNS[id] = { id, word, kind: "sign", cat, forms: [] };
     forms.split("|").forEach(form => {
       const isExact = form.startsWith("=");
       const clean = (isExact ? form.slice(1) : form).toLowerCase();
+      SIGNS[id].forms.push(normalize(clean));
       (isExact ? exact : loose).set(isExact ? clean : normalize(clean), id);
       maxWords = Math.max(maxWords, clean.split(" ").length);
     });
   }));
-  LETTERS.forEach(ch => { SIGNS[letterId(ch)] = { id: letterId(ch), word: ch.toUpperCase(), kind: "letter", cat: "abecedario" }; });
+  LETTERS.forEach(ch => { SIGNS[letterId(ch)] = { id: letterId(ch), word: ch.toUpperCase(), kind: "letter", cat: "abecedario", forms: [ch] }; });
 
   const lookup = rawPhrase => {
     const lower = rawPhrase.toLowerCase();
@@ -333,6 +334,30 @@
     ] }
   ];
 
+  /* ---------- Palabras que la gente busca y aún no tenemos ---------- */
+  const RKEY = "lsf-requests";
+  const readReq = () => { try { return JSON.parse(localStorage.getItem(RKEY) || "{}"); } catch (_) { return {}; } };
+  const writeReq = data => { try { localStorage.setItem(RKEY, JSON.stringify(data)); } catch (_) {} };
+  const sessionSeen = new Set();
+  const requests = {
+    // Devuelve true si la palabra es nueva en la lista.
+    add(word) {
+      const clean = String(word).trim().toLowerCase().replace(/\s+/g, " ");
+      if (clean.length < 2 || !/\p{L}/u.test(clean) || lookup(clean)) return false;
+      const key = normalize(clean), all = readReq(), prev = all[key];
+      const isNew = !prev;
+      if (!sessionSeen.has(key)) {           // cuenta una vez por visita
+        sessionSeen.add(key);
+        all[key] = { word: prev ? prev.word : clean, n: (prev ? prev.n : 0) + 1, first: prev ? prev.first : Date.now(), last: Date.now() };
+        writeReq(all);
+      }
+      return isNew;
+    },
+    list() { return Object.entries(readReq()).map(([key, v]) => ({ key, ...v })).sort((a, b) => b.n - a.n || b.last - a.last); },
+    remove(key) { const all = readReq(); delete all[key]; writeReq(all); },
+    clear() { writeReq({}); }
+  };
+
   /* ---------- Video: ruta del archivo y detección ---------- */
   const src = id => `media/signs/${id}.mp4`;
   const probeCache = new Map();
@@ -352,5 +377,5 @@
     return promise;
   };
 
-  window.LSFSigns = { SIGNS, CATS: CATS.map(([id, title]) => ({ id, title })), UNITS, OMIT, LETTERS, letterId, lookup, normalize, maxWords: () => maxWords, src, probe };
+  window.LSFSigns = { requests, SIGNS, CATS: CATS.map(([id, title]) => ({ id, title })), UNITS, OMIT, LETTERS, letterId, lookup, normalize, maxWords: () => maxWords, src, probe };
 })();

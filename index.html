@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Señas Sin Fronteras — Aprende Lengua de Señas Mexicana con Global Shapers Reynosa y SAE Señas de Amor y Esperanza." />
-  <title>Señas Sin Fronteras · Global Shapers × SAE</title>
+  <meta name="description" content="Lenguas Sin Fronteras — Aprende Lengua de Señas Mexicana con Global Shapers Reynosa y SAE Señas de Amor y Esperanza." />
+  <title>Lenguas Sin Fronteras · Global Shapers × SAE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>try{var t=localStorage.getItem("lsf-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("lsf-theme");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("lsf-motion")==="reduced")document.documentElement.setAttribute("data-motion","reduced");}catch(e){}</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,7 +16,7 @@
 
   <section id="accessGate" class="access-gate" aria-labelledby="accessTitle">
     <div class="access-gate-card">
-      <div class="access-brand"><span class="brand-mark" aria-hidden="true">LS</span><span>Señas Sin Fronteras <small>Global Shapers × SAE</small></span></div>
+      <div class="access-brand"><span class="brand-mark" aria-hidden="true">LS</span><span>Lenguas Sin Fronteras <small>Global Shapers × SAE</small></span></div>
       <p class="eyebrow">ANTES DE ENTRAR</p>
       <h1 id="accessTitle">¿Cómo quieres aprender LSM?</h1>
       <p class="access-intro">Elige tu forma de aprender para encontrar tu ruta de lecciones y practicar con más personas.</p>
@@ -46,7 +46,7 @@
           <small>Formato: SAE- seguido de 4 dígitos. Te lo da tu instructor/a.</small>
         </div>
         <p id="accessError" class="access-error" role="alert" hidden></p>
-        <button class="button primary access-submit" type="submit">Entrar a Señas Sin Fronteras →</button>
+        <button class="button primary access-submit" type="submit">Entrar a Lenguas Sin Fronteras →</button>
       </form>
       <p class="access-footnote">Prototipo: el código se valida solo por formato. SAE definirá los grupos y códigos reales.</p>
     </div>
@@ -57,7 +57,7 @@
       <div class="brand-lockup">
         <div class="brand-mark" aria-hidden="true">LS</div>
         <div>
-          <div class="brand-name">Señas Sin Fronteras</div>
+          <div class="brand-name">Lenguas Sin Fronteras</div>
           <div class="brand-sub">Global Shapers × SAE</div>
         </div>
       </div>
@@ -67,7 +67,7 @@
         <strong>Una lengua.<br>Muchos puentes.</strong>
       </div>
 
-      <nav class="primary-nav" role="tablist" aria-label="Apartados de Señas Sin Fronteras">
+      <nav class="primary-nav" role="tablist" aria-label="Apartados de Lenguas Sin Fronteras">
         <button class="nav-item is-active" role="tab" aria-selected="true" aria-controls="panel-classes" id="tab-classes" data-tab="classes">
           <span class="nav-icon" aria-hidden="true">01</span>
           <span><strong>Ruta</strong><small>Aprende paso a paso</small></span>
@@ -78,7 +78,7 @@
         </button>
         <button class="nav-item" role="tab" aria-selected="false" aria-controls="panel-signs" id="tab-signs" data-tab="signs">
           <span class="nav-icon" aria-hidden="true">03</span>
-          <span><strong>Señas</strong><small>Todas las palabras</small></span>
+          <span><strong>Diccionario</strong><small>Lo que ya tenemos</small></span>
         </button>
         <button class="nav-item" role="tab" aria-selected="false" aria-controls="panel-profile" id="tab-profile" data-tab="profile">
           <span class="nav-icon" aria-hidden="true">04</span>
@@ -180,7 +180,7 @@
       <span class="mobile-tab-icon">02</span><span>Traductor</span>
     </button>
     <button class="mobile-tab" role="tab" aria-selected="false" data-tab="signs">
-      <span class="mobile-tab-icon">03</span><span>Señas</span>
+      <span class="mobile-tab-icon">03</span><span>Diccionario</span>
     </button>
     <button class="mobile-tab" role="tab" aria-selected="false" data-tab="profile">
       <span class="mobile-tab-icon">04</span><span>Perfil</span>
@@ -365,6 +365,7 @@
     </button>
   </div>
 
+  <script src="fx.js"></script>
   <script src="signs.js"></script>
   <script src="player.js"></script>
   <script src="traductor.js"></script>
